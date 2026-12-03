@@ -16,12 +16,12 @@ fn main() {
     let counts = io::lines().map(|line| line.parse::<usize>().unwrap()).fold(
         HashMap::new(),
         |mut acc, curr| {
-            *acc.entry(curr).or_insert(0) += 1 as usize;
+            *acc.entry(curr).or_insert(0) += 1_usize;
             acc
         },
     );
     let top = top_k::<3>(counts);
     println!("top = {:?}", top);
-    let product = top.iter().fold(1, |acc, curr| acc * curr);
+    let product = top.iter().product::<usize>();
     println!("product = {}", product);
 }
