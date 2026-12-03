@@ -21,7 +21,6 @@ fn main() {
         },
     );
     let top = top_k::<3>(counts);
-    println!("top = {:?}", top);
     let product = top.iter().product::<usize>();
-    println!("product = {}", product);
+    println!("{}", product);
 }
