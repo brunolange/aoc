@@ -1,5 +1,10 @@
+use std::env::VarError;
 use std::fs::File;
 use std::io::{self, BufRead};
+
+pub fn env(name: &str) -> Result<String, VarError> {
+    std::env::var(name)
+}
 
 pub fn lines() -> Box<dyn Iterator<Item = String>> {
     match std::env::args().nth(1) {
